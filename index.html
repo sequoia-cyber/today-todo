@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Today · 今日待办</title>
+  <meta name="description" content="一个安静、克制的今日待办清单。登录即可在云端同步你的每一天。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+
+    <!-- ===================== LOGIN VIEW ===================== -->
+    <section class="view login-view" id="login-view" aria-label="登录">
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="login-word">今日待办</span>
+        </div>
+
+        <h1 class="login-title">欢迎回来</h1>
+        <p class="login-sub">登录以同步你的今日待办。数据保存在云端，随时可在任意设备取回。</p>
+
+        <form class="email-form" id="email-form" novalidate>
+          <label for="email" class="field-label">邮箱</label>
+          <div class="field-row">
+            <input id="email" class="text-input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" />
+            <button class="btn-send" id="send-code" type="submit">获取验证码</button>
+          </div>
+        </form>
+
+        <form class="code-form hidden" id="code-form" novalidate>
+          <label for="code" class="field-label">验证码</label>
+          <div class="field-row">
+            <input id="code" class="text-input code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位数字" />
+            <button class="btn-send" id="verify" type="submit">进入</button>
+          </div>
+          <div class="resend">
+            没有收到？
+            <button class="link-btn" id="resend" type="button" disabled>重新发送 <span id="countdown"></span></button>
+          </div>
+        </form>
+
+        <p class="login-error" id="login-error" role="alert"></p>
+
+        <p class="login-foot">首次使用将自动创建账号 · 我们仅用邮箱识别你的身份，不会向第三方共享。</p>
+      </div>
+    </section>
+
+    <!-- ===================== APP VIEW ===================== -->
+    <section class="view app-view hidden" id="app-view" aria-label="今日待办">
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="brand-cn">今日待办</span>
+        </div>
+        <button class="account" id="logout" type="button" title="退出登录">
+          <span class="avatar" id="avatar">U</span>
+        </button>
+      </header>
+
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="hero-date" id="hero-date">—</span>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 76 76" width="76" height="76">
+              <circle class="ring-bg" cx="38" cy="38" r="33" />
+              <circle class="ring-fg" id="ring-fg" cx="38" cy="38" r="33" />
+            </svg>
+            <span class="ring-pct" id="ring-pct">0%</span>
+          </div>
+        </div>
+        <h1 class="hero-title">Today</h1>
+        <p class="hero-stats">
+          <span class="stat-num" id="remaining">0</span><span class="stat-unit">项待办</span>
+          <span class="dot">·</span>
+          <span class="stat-num sm" id="completed">0</span><span class="stat-unit">已完成</span>
+        </p>
+      </div>
+
+      <form class="addbar" id="add-form" novalidate>
+        <input id="new-task" class="add-input" type="text" autocomplete="off" placeholder="今天，想完成点什么？" maxlength="240" />
+        <button class="add-btn" id="add-btn" type="submit" aria-label="添加待办">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </form>
+
+      <div class="filters" id="filters" role="tablist">
+        <button class="filter active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="filter" data-filter="active" role="tab" aria-selected="false">进行中</button>
+        <button class="filter" data-filter="done" role="tab" aria-selected="false">已完成</button>
+        <span class="filter-pill" id="filter-pill" aria-hidden="true"></span>
+      </div>
+
+      <ul class="list" id="list"></ul>
+
+      <div class="empty hidden" id="empty">
+        <div class="empty-illo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="46" class="e-ring" />
+            <path d="M42 62 l12 12 l26 -30" class="e-check" />
+          </svg>
+        </div>
+        <p class="empty-title" id="empty-title">清单是空的</p>
+        <p class="empty-sub" id="empty-sub">在上方写下你的第一项待办，开始今天。</p>
+      </div>
+
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
